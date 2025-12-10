@@ -1,26 +1,29 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div>
+    <h1>Gestor de Tarefas</h1>
+    <AddTask @add-task="addTask" />
+    <TaskList :tasks="tasks" @toggle-task="toggleTask" @remove-task="removeTask" />
+  </div>
 </template>
 
-<script>
-import HelloWorld from './components/HelloWorld.vue'
+<script setup>
+import { ref } from 'vue';
+import AddTask from './components/AddTask.vue';
+import TaskList from './components/TaskList.vue';
 
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
-  }
+const tasks = ref([]);
+
+function addTask(task) {
+  tasks.value.push({ id: Date.now(), text: task, completed: false });
+}
+
+function toggleTask(id) {
+  tasks.value = tasks.value.map(task =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  );
+}
+
+function removeTask(id) {
+  tasks.value = tasks.value.filter(task => task.id !== id);
 }
 </script>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
-</style>
